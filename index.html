@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaustubh Phaltankar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kaustubh Phaltankar: AI engineer and quant researcher. Mechanical Engineering with a Finance minor at BITS Pilani, Goa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single column, numbered section index, a market-ticker strip as the one loud element */
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #0E1A2B;
+  --muted: #5A6577;
+  --line: #DCE0E7;
+  --accent: #C2570C;     /* signal amber */
+  --accent-soft: #FCEBDD;
+  --up: #0F7B4F;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --wrap: 1080px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B121D; --surface: #111B2A; --ink: #E7ECF3; --muted: #98A3B5;
+    --line: #22304A; --accent: #F59A4A; --accent-soft: #2A1E14; --up: #34C98A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B121D; --surface: #111B2A; --ink: #E7ECF3; --muted: #98A3B5;
+  --line: #22304A; --accent: #F59A4A; --accent-soft: #2A1E14; --up: #34C98A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  max-width: var(--wrap); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* progress + nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 2px; width: 0; background: var(--accent); z-index: 30; }
+nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+nav ul a { text-decoration: none; color: var(--muted); font-size: 0.9rem; }
+nav ul a:hover { color: var(--ink); }
+@media (max-width: 760px) { nav ul { display: none; } }
+
+/* hero */
+.hero .wrap { padding-block: 72px 40px; display: grid; gap: 28px; }
+.eyebrow { color: var(--accent); }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
+  border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; font-family: var(--body);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { transform: translateY(-1px); }
+
+/* ticker */
+.ticker { border-block: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.ticker-track { display: flex; width: max-content; animation: tick 48s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.tick { display: flex; align-items: baseline; gap: 10px; padding: 14px 28px; border-right: 1px solid var(--line); white-space: nowrap; }
+.tick b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tick .sym { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
+.tick .up { color: var(--up); font-family: var(--mono); font-size: 0.75rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker { overflow-x: auto; } html { scroll-behavior: auto; } }
+
+/* glance */
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 40px; }
+.glance div { background: var(--surface); padding: 18px 20px; display: grid; gap: 4px; min-width: 0; }
+.glance .mono { color: var(--muted); text-transform: uppercase; }
+@media (max-width: 760px) { .glance { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .glance { grid-template-columns: 1fr; } }
+
+/* sections */
+section.block .wrap { padding-block: 88px 0; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 36px; }
+.sec-head .mono { color: var(--accent); }
+.sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; max-width: 22ch; }
+
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+.about > * { min-width: 0; }
+.about p + p { margin-top: 16px; }
+.about .prose { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+.about .prose strong { color: var(--ink); font-weight: 600; }
+.known { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.known li { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.known li .mono { color: var(--accent); padding-top: 3px; }
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+
+.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.principle { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.principle h3 { font-size: 1.3rem; font-weight: 700; }
+.principle p { color: var(--muted); }
+.principle .mono { color: var(--muted); }
+@media (max-width: 700px) { .principles { grid-template-columns: 1fr; } }
+
+/* experience */
+.roles { display: grid; border-top: 1px solid var(--line); }
+.role { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.role > * { min-width: 0; }
+.role .when { color: var(--muted); padding-top: 4px; }
+.role h3 { font-size: 1.25rem; font-weight: 700; }
+.role .org { color: var(--muted); margin-top: 2px; }
+.role ul { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--muted); }
+.role ul li::marker { color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chip { font-family: var(--mono); font-size: 0.72rem; padding: 4px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); }
+@media (max-width: 700px) { .role { grid-template-columns: 1fr; gap: 6px; } }
+
+/* timeline */
+.timeline { display: grid; gap: 28px; }
+.year { display: grid; grid-template-columns: 90px 1fr; gap: 24px; }
+.year > h3 { font-family: var(--mono); font-weight: 500; font-size: 1rem; color: var(--accent); padding-top: 2px; }
+.year ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--line); display: grid; gap: 18px; }
+.year li { position: relative; display: grid; gap: 2px; }
+.year li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.year li .mono { color: var(--muted); }
+.year li p { color: var(--muted); }
+.tag { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-left: 8px; }
+@media (max-width: 560px) { .year { grid-template-columns: 1fr; gap: 10px; } }
+
+/* work */
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; grid-template-rows: auto auto 1fr auto; min-width: 0; }
+.card .mono { color: var(--accent); text-transform: uppercase; }
+.card h3 { font-size: 1.2rem; font-weight: 700; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card .stack { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 900px) { .work { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .work { grid-template-columns: 1fr; } }
+
+.rules { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.rules table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+.rules caption { text-align: left; padding: 18px 20px 6px; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.rules th, .rules td { text-align: left; padding: 10px 20px; border-top: 1px solid var(--line); vertical-align: top; }
+.rules th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); width: 120px; }
+.rules td { color: var(--muted); }
+
+/* toolkit */
+.toolkit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+.toolkit h3 { font-family: var(--mono); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+.toolkit ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+@media (max-width: 760px) { .toolkit { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .toolkit { grid-template-columns: 1fr; } }
+
+/* writing */
+.writing { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.writing > * { min-width: 0; }
+.news { background: var(--ink); color: var(--bg); border-radius: 14px; padding: 28px; display: grid; gap: 14px; }
+.news .mono { color: var(--accent); }
+.news h3 { font-size: 1.8rem; font-weight: 800; }
+.news p { opacity: 0.8; }
+.news .stats { display: flex; gap: 28px; flex-wrap: wrap; font-family: var(--mono); }
+.news .stats b { display: block; font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.awards { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.awards h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+.awards ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; color: var(--muted); }
+.awards li::marker { color: var(--accent); }
+@media (max-width: 760px) { .writing { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact .wrap { padding-block: 96px 72px; }
+.contact-box { border-top: 1px solid var(--line); padding-top: 48px; display: grid; gap: 22px; }
+.contact-box h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; max-width: 18ch; }
+.contact-box p { color: var(--muted); max-width: 56ch; font-size: 1.05rem; }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.email code { font-family: var(--mono); font-size: 1rem; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 10px; user-select: all; overflow-wrap: anywhere; }
+.links { display: flex; gap: 20px; flex-wrap: wrap; }
+.links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.links a:hover { color: var(--ink); border-color: var(--accent); }
+footer .wrap { padding-block: 24px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+footer a { text-decoration: none; }
+</style>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">KP<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="mono eyebrow">KAUSTUBH PHALTANKAR · AI ENGINEER · QUANT RESEARCHER</span>
+    <h1>I build AI that ships and strategies that <em>survive the backtest.</em></h1>
+    <p class="lede">Mechanical engineer with a finance minor at BITS Pilani, Goa. I'm an AI Engineer Intern at Showpad, building a real-time voice agent on serverless AWS. Before that I co-founded a markets startup, ran the money for India's largest college tech fest, and ranked Top 20 regionally in WorldQuant's alpha competition.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Get in touch →</a>
+      <a class="btn ghost" href="#work">See selected work</a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Key numbers">
+  <div class="ticker-track">
+    <div class="tick"><span class="sym">WQ ALPHA</span><b>TOP 20</b><span class="up">▲ regional</span></div>
+    <div class="tick"><span class="sym">FEST BUDGET</span><b>₹2 Cr+</b><span class="up">managed</span></div>
+    <div class="tick"><span class="sym">LIVE FUND</span><b>₹80 L</b><span class="up">ops &amp; risk</span></div>
+    <div class="tick"><span class="sym">TEAM LED</span><b>150</b><span class="up">members</span></div>
+    <div class="tick"><span class="sym">SPONSORS</span><b>30+</b><span class="up">coordinated</span></div>
+    <div class="tick"><span class="sym">PARTICIPANTS</span><b>6,000+</b><span class="up">Quark'26</span></div>
+    <div class="tick"><span class="sym">PAID USERS</span><b>100+</b><span class="up">trading course</span></div>
+    <div class="tick"><span class="sym">NEWSLETTER</span><b>1,000+</b><span class="up">monthly readers</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">WQ ALPHA</span><b>TOP 20</b><span class="up">▲ regional</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">FEST BUDGET</span><b>₹2 Cr+</b><span class="up">managed</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">LIVE FUND</span><b>₹80 L</b><span class="up">ops &amp; risk</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">TEAM LED</span><b>150</b><span class="up">members</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">SPONSORS</span><b>30+</b><span class="up">coordinated</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">PARTICIPANTS</span><b>6,000+</b><span class="up">Quark'26</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">PAID USERS</span><b>100+</b><span class="up">trading course</span></div>
+    <div class="tick" aria-hidden="true"><span class="sym">NEWSLETTER</span><b>1,000+</b><span class="up">monthly readers</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="glance">
+    <div><span class="mono">Now</span><span>AI Engineer Intern, Showpad</span></div>
+    <div><span class="mono">Studying</span><span>B.E. Mech + Finance minor, 2027</span></div>
+    <div><span class="mono">Open to</span><span>AI engineering &amp; quant roles</span></div>
+    <div><span class="mono">Based in</span><span>Pune &amp; Goa, India</span></div>
+  </div>
+</div>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">01 / ABOUT</span><h2>An engineer who learned markets by trading them.</h2></div>
+    <div class="about">
+      <div class="prose">
+        <p>I study <strong>Mechanical Engineering with a minor in Finance</strong> at BITS Pilani, Goa. Most of what I know about software I learned by building things that had to work: a fund's reporting workflows, a trading bot, and now a production voice agent.</p>
+        <p>At <strong>Showpad</strong> I took a WhatsApp voice-debrief feature from proof of concept to the production codebase. On the side I do <strong>quant research</strong>: engineering features, testing signals for predictive power, and checking whether they still work after trading costs.</p>
+        <p>I also volunteer as a developer for <strong>Exit International</strong>, building a conversational interview agent where consent and privacy shape the design.</p>
+      </div>
+      <ol class="known">
+        <li><span class="mono">01</span><span>Taking AI prototypes to production on serverless AWS</span></li>
+        <li><span class="mono">02</span><span>Alpha research and backtesting with costs included</span></li>
+        <li><span class="mono">03</span><span>Running money and operations at real scale</span></li>
+        <li><span class="mono">04</span><span>Explaining finance plainly, every Thursday</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="principles">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">02 / HOW I THINK</span><h2>Four rules I keep coming back to.</h2></div>
+    <div class="principles">
+      <div class="principle"><span class="mono">BACKTEST BEFORE BELIEF</span><h3>A signal is a guess until it survives costs.</h3><p>I test predictive power with IC across regimes and then subtract turnover and fees. Most ideas die there, which is the point.</p></div>
+      <div class="principle"><span class="mono">ROOT CAUSE, THEN A TEST</span><h3>Every bug gets a fix and a regression test.</h3><p>On a latency-sensitive call path I went layer by layer, from runtime boot to TURN/ICE transport, and left a test behind for each failure.</p></div>
+      <div class="principle"><span class="mono">SMALLEST THING THAT WORKS</span><h3>One app, one database file, one API key.</h3><p>My prototypes start as small as possible so the hard part, whether anyone needs it, gets answered first.</p></div>
+      <div class="principle"><span class="mono">CONSENT IS A FEATURE</span><h3>People confirm before anything is saved.</h3><p>The voice debrief writes to notes only after the seller confirms. The interview agent is built around consent, privacy and human review.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">03 / EXPERIENCE</span><h2>Where I've done the work.</h2></div>
+    <div class="roles">
+      <article class="role">
+        <span class="mono when">JUL 2026 – DEC 2026</span>
+        <div>
+          <h3>AI Engineer Intern</h3>
+          <div class="org">Showpad · Pune</div>
+          <ul>
+            <li>Built the WhatsApp voice-debrief backend for Showpad's Field Seller Agent: a real-time voice pipeline (Amazon Nova Sonic, WebRTC, Bedrock AgentCore) on serverless AWS, taken from proof of concept to a production feature.</li>
+            <li>Designed an event-driven, multi-tenant state model (5 DynamoDB/ElectroDB entities with TTL) that ties Meta call IDs, voice sessions, organisations and users together across HMAC-verified webhooks.</li>
+            <li>Debugged the distributed call path layer by layer (runtime boot, WebAssembly packaging, TURN/ICE, API identifier mismatches), shipping a fix and regression test for each failure.</li>
+            <li>Built a structured extraction step that turns spoken debriefs into BANT-style summaries, saved to Showpad notes only after the seller confirms.</li>
+          </ul>
+          <div class="chips"><span class="chip">Nova Sonic</span><span class="chip">Bedrock AgentCore</span><span class="chip">WebRTC</span><span class="chip">Lambda</span><span class="chip">DynamoDB</span><span class="chip">CDK</span><span class="chip">TypeScript</span></div>
+        </div>
+      </article>
+      <article class="role">
+        <span class="mono when">NOV 2026 – PRESENT</span>
+        <div>
+          <h3>Volunteer Developer</h3>
+          <div class="org">Exit International</div>
+          <ul>
+            <li>Developing a conversational AI interview agent with an avatar interface that runs structured, roughly 20-minute interviews with follow-up questions across four themes.</li>
+            <li>Producing a written transcript of every exchange and designing consent, data-privacy and crisis-escalation safeguards, with humans reviewing outputs.</li>
+          </ul>
+          <div class="chips"><span class="chip">Conversational AI</span><span class="chip">Speech</span><span class="chip">Privacy by design</span></div>
+        </div>
+      </article>
+      <article class="role">
+        <span class="mono when">MAY 2025 – MAY 2026</span>
+        <div>
+          <h3>Finance Head</h3>
+          <div class="org">Quark'26, BITS Pilani Tech Fest</div>
+          <ul>
+            <li>Managed a ₹2 Cr+ budget end to end across procurement, vendor payments and real-time cash flow for India's largest college tech fest.</li>
+            <li>Built Excel dashboards for live tracking, cut redundant spend and opened new revenue streams to improve the event's net surplus.</li>
+            <li>Led a 150-member team and coordinated with administration, 30+ sponsors and 6,000+ participants.</li>
+          </ul>
+          <div class="chips"><span class="chip">Budgeting</span><span class="chip">Excel</span><span class="chip">Cost optimisation</span><span class="chip">Leadership</span></div>
+        </div>
+      </article>
+      <article class="role">
+        <span class="mono when">2024 – PRESENT</span>
+        <div>
+          <h3>Research Consultant</h3>
+          <div class="org">WorldQuant</div>
+          <ul>
+            <li>Ranked Top 20 regionally in the WorldQuant Alpha Competition against thousands of quantitative researchers.</li>
+            <li>Develop factor-based alpha signals with statistical modelling and backtest them across large datasets for robustness.</li>
+          </ul>
+          <div class="chips"><span class="chip">Alpha research</span><span class="chip">Factor models</span><span class="chip">Backtesting</span></div>
+        </div>
+      </article>
+      <article class="role">
+        <span class="mono when">AUG 2023 – APR 2024</span>
+        <div>
+          <h3>Co-founder</h3>
+          <div class="org">Exceedd, financial markets startup</div>
+          <ul>
+            <li>Ran operational workflows for a live ₹80L fund, including risk tracking, client reporting and product lifecycle decisions.</li>
+            <li>Ran a high-ticket trading course and built a community of 100+ paid users.</li>
+          </ul>
+          <div class="chips"><span class="chip">Risk</span><span class="chip">Portfolio ops</span><span class="chip">Community</span></div>
+        </div>
+      </article>
+      <article class="role">
+        <span class="mono when">MAY – JUL 2025</span>
+        <div>
+          <h3>Data &amp; Outreach Volunteer</h3>
+          <div class="org">Kotak Education Foundation</div>
+          <ul>
+            <li>Redesigned the scholarship selection framework after an as-is/to-be analysis found targeting and process gaps, improving applicant conversion.</li>
+          </ul>
+          <div class="chips"><span class="chip">Process design</span><span class="chip">Data analysis</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="timeline">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">04 / TIMELINE</span><h2>How it happened, in order.</h2></div>
+    <div class="timeline">
+      <div class="year"><h3>2023</h3><ol>
+        <li><span class="mono">AUG</span><strong>Started at BITS Pilani, Goa <span class="tag">Education</span></strong><p>Mechanical Engineering, later adding a Finance minor.</p></li>
+        <li><span class="mono">AUG</span><strong>Co-founded Exceedd <span class="tag">Work</span></strong><p>A financial markets startup running a live ₹80L fund and a paid trading course.</p></li>
+      </ol></div>
+      <div class="year"><h3>2024</h3><ol>
+        <li><span class="mono">APR</span><strong>Wrapped up Exceedd <span class="tag">Milestone</span></strong><p>100+ paid users in the community.</p></li>
+        <li><span class="mono">2024</span><strong>Joined WorldQuant as a Research Consultant <span class="tag">Work</span></strong><p>Later ranked Top 20 regionally in the Alpha Competition.</p></li>
+      </ol></div>
+      <div class="year"><h3>2025</h3><ol>
+        <li><span class="mono">MAY</span><strong>Became Finance Head of Quark'26 <span class="tag">Work</span></strong><p>₹2 Cr+ budget, 150-member team.</p></li>
+        <li><span class="mono">MAY</span><strong>Volunteered at Kotak Education Foundation <span class="tag">Work</span></strong><p>Redesigned scholarship selection.</p></li>
+      </ol></div>
+      <div class="year"><h3>2026</h3><ol>
+        <li><span class="mono">JUL</span><strong>AI Engineer Intern at Showpad <span class="tag">Work</span></strong><p>Real-time voice agent from POC to production.</p></li>
+        <li><span class="mono">NOV</span><strong>Volunteer Developer at Exit International <span class="tag">Work</span></strong><p>Conversational interview agent with privacy safeguards.</p></li>
+        <li><span class="mono">2026</span><strong>Built Shelf and a Groww swing-trading bot <span class="tag">Project</span></strong><p>An AI knowledge base and an NSE breakout strategy with a backtester.</p></li>
+      </ol></div>
+      <div class="year"><h3>2027</h3><ol>
+        <li><span class="mono">EXPECTED</span><strong>Graduate from BITS Pilani <span class="tag">Education</span></strong><p>B.E. Mechanical Engineering, Minor in Finance.</p></li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">05 / SELECTED WORK</span><h2>Things I've built and tested.</h2></div>
+    <div class="work">
+      <article class="card"><span class="mono">Personal product</span><h3>Shelf</h3><p>Share a reel or video and get back a transcript, summary, entities, topics and insights, all searchable and askable. Keyword and semantic search are fused with reciprocal rank fusion.</p><div class="stack">Next.js · SQLite · Gemini · yt-dlp · embeddings</div></article>
+      <article class="card"><span class="mono">Trading system</span><h3>Volume Breakout Swing Bot</h3><p>A long-only NSE swing strategy with a backtester and live runner on the official Groww API. Entries need a 20-day breakout on 1.5× volume, with trend and market-regime filters.</p><div class="stack">Python · growwapi · pandas · ATR sizing</div></article>
+      <article class="card"><span class="mono">Volunteer</span><h3>Interview Room</h3><p>A practice interview with four topics, answer-dependent follow-ups and voice input. Participants can review, correct and download their transcript. Nothing leaves their device.</p><div class="stack">JavaScript · Web Speech · Cloudflare Pages</div></article>
+      <article class="card"><span class="mono">Quant research</span><h3>Statistical Alpha Signal Discovery</h3><p>Momentum, mean-reversion, volatility and volume features tested with Pearson/Spearman correlation and IC across regimes, then re-checked after transaction costs and turnover.</p><div class="stack">Python · pandas · IC analysis</div></article>
+      <article class="card"><span class="mono">Quant research</span><h3>Market-Neutral Portfolio</h3><p>Long-short equity portfolios with beta- and sector-neutral constraints and mean-variance optimisation, compared with equal weighting on Sharpe, drawdown, volatility and turnover.</p><div class="stack">Python · NumPy · optimisation</div></article>
+      <article class="card"><span class="mono">Machine learning</span><h3>Stock Return Prediction</h3><p>XGBoost, random forest and regression models on engineered features, validated walk-forward and benchmarked against simple baselines, with feature-importance and stability checks.</p><div class="stack">Python · XGBoost · scikit-learn</div></article>
+    </div>
+    <div class="rules">
+      <table>
+        <caption>The breakout bot's rules, on one screen</caption>
+        <tr><th>Entry</th><td>Close above the 20-day high · volume ≥ 1.5× 20-day average · close above 50-day EMA · ATR/close ≤ 6% · NIFTY above its 50-day EMA</td></tr>
+        <tr><th>Exit</th><td>Stop at entry − 2×ATR · chandelier trail at 2.5×ATR · target +3R · 10-day time stop</td></tr>
+        <tr><th>Sizing</th><td>Risk 1% of equity per trade · max 20% per name · max 5 open positions</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="toolkit">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">06 / TOOLKIT</span><h2>What I reach for.</h2></div>
+    <div class="toolkit">
+      <div><h3>Languages</h3><ul><li>Python</li><li>TypeScript</li><li>SQL</li><li>C / C++</li></ul></div>
+      <div><h3>Cloud &amp; backend</h3><ul><li>AWS Lambda, API Gateway</li><li>DynamoDB / ElectroDB</li><li>AWS CDK</li><li>Bedrock AgentCore, Nova Sonic</li></ul></div>
+      <div><h3>Quant</h3><ul><li>Alpha research &amp; feature engineering</li><li>Portfolio optimisation</li><li>Time-series analysis</li><li>Backtesting</li></ul></div>
+      <div><h3>ML</h3><ul><li>XGBoost</li><li>Random forest</li><li>Walk-forward validation</li></ul></div>
+      <div><h3>Analytics</h3><ul><li>Excel (advanced)</li><li>Power BI</li><li>Dashboards &amp; cost analysis</li></ul></div>
+      <div><h3>AI tools</h3><ul><li>Claude, ChatGPT, Gemini</li><li>Cursor</li><li>Perplexity, Gamma</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="writing">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">07 / WRITING &amp; RECOGNITION</span><h2>I write about money every week.</h2></div>
+    <div class="writing">
+      <div class="news">
+        <span class="mono">NEWSLETTER · EVERY THURSDAY</span>
+        <h3>The Money Trail</h3>
+        <p>A weekly deep dive on one finance topic, written for readers who want the mechanism, not the hype.</p>
+        <div class="stats"><div><b>30+</b>articles</div><div><b>1,000+</b>monthly readers</div></div>
+      </div>
+      <div class="awards">
+        <h3>Achievements</h3>
+        <ul>
+          <li>Top 20 regional, WorldQuant Alpha Competition</li>
+          <li>State silver medal, International Mathematics Olympiad</li>
+          <li>MCN scholarship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <span class="mono" style="color:var(--accent)">08 / CONTACT</span>
+      <h2>Building something in AI or markets? Let's talk.</h2>
+      <p>I'm happy to talk about AI engineering roles, quant research, or anything where the numbers have to hold up.</p>
+      <div class="email">
+        <code id="email">f20231085@goa.bits-pilani.ac.in</code>
+        <button class="btn" id="copy" type="button">Copy email</button>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/kaustubh-phaltankar-3123ab146/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Exceedd" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kaustubh Phaltankar · AI engineer &amp; quant researcher</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', () => {
+    const text = document.getElementById('email').textContent;
+    navigator.clipboard.writeText(text).then(
+      () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy email', 1800); },
+      () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press ⌘C'; }
+    );
+  });
+</script>
