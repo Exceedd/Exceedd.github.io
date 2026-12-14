@@ -1,508 +1,450 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaustubh Phaltankar</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Kaustubh Phaltankar: AI engineer and quant researcher. Mechanical Engineering with a Finance minor at BITS Pilani, Goa.">
+<meta name="description" content="Kaustubh Phaltankar builds AI systems and researches markets. AI Engineer Intern at Showpad, Mechanical Engineering with a Finance minor at BITS Pilani, Goa, and author of The Money Trail.">
+<link rel="canonical" href="https://exceedd.github.io/">
+<meta name="theme-color" content="#F7F6F2">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kaustubh Phaltankar">
+<meta property="og:description" content="Kaustubh Phaltankar builds AI systems and researches markets. AI Engineer Intern at Showpad, Mechanical Engineering with a Finance minor at BITS Pilani, Goa, and author of The Money Trail.">
+<meta property="og:url" content="https://exceedd.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%235F6B3C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2238%22%20font-style%3D%22italic%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F7F6F2%22%3Ek%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: single column, numbered section index, a market-ticker strip as the one loud element */
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kaustubh Phaltankar","url":"https://exceedd.github.io/","jobTitle":"AI Engineer Intern","worksFor":{"@type":"Organization","name":"Showpad"},"alumniOf":{"@type":"CollegeOrUniversity","name":"BITS Pilani, Goa Campus"},"sameAs":["https://www.linkedin.com/in/kaustubh-phaltankar-3123ab146/","https://github.com/Exceedd"]}</script>
+<style>/* The Curious Builder: ivory paper, charcoal ink, olive marginalia. 12-column asymmetric grid. */
 :root {
-  --bg: #F5F6F8;
-  --surface: #FFFFFF;
-  --ink: #0E1A2B;
-  --muted: #5A6577;
-  --line: #DCE0E7;
-  --accent: #C2570C;     /* signal amber */
-  --accent-soft: #FCEBDD;
-  --up: #0F7B4F;
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --wrap: 1080px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0B121D; --surface: #111B2A; --ink: #E7ECF3; --muted: #98A3B5;
-    --line: #22304A; --accent: #F59A4A; --accent-soft: #2A1E14; --up: #34C98A;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0B121D; --surface: #111B2A; --ink: #E7ECF3; --muted: #98A3B5;
-  --line: #22304A; --accent: #F59A4A; --accent-soft: #2A1E14; --up: #34C98A;
-  color-scheme: dark;
+  --paper: #F7F6F2;
+  --paper-deep: #EFEDE5;
+  --ink: #22211E;
+  --ink-soft: #57554E;
+  --line: #DEDACF;
+  --olive: #5F6B3C;
+  --olive-soft: #E5E6D6;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1240px;
+  --gap: clamp(16px, 2.4vw, 32px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--body); font-size: 16px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+::selection { background: var(--olive-soft); }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; border-radius: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 .wrap {
   max-width: var(--wrap); margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
-h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
-p { margin: 0; }
-.mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
 
-/* progress + nav */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 2px; width: 0; background: var(--accent); z-index: 30; }
-nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+.label {
+  font: 500 0.72rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive);
 }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
-.brand span { color: var(--accent); }
-nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-nav ul a { text-decoration: none; color: var(--muted); font-size: 0.9rem; }
-nav ul a:hover { color: var(--ink); }
-@media (max-width: 760px) { nav ul { display: none; } }
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .45s var(--ease), color .2s;
+  padding-bottom: 2px;
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px; color: var(--olive); }
+
+/* skip link, progress, top bar */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 14px; }
+.skip:focus { top: 12px; }
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--olive); z-index: 40; }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.topbar.scrolled { border-bottom-color: var(--line); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding-top: env(safe-area-inset-top, 0px); }
+.wordmark { font: 400 1.5rem/1 var(--serif); letter-spacing: -0.01em; }
+.wordmark em { color: var(--olive); }
+.menu ul { display: flex; gap: clamp(18px, 2.4vw, 34px); }
+.menu a { font-size: 0.9rem; color: var(--ink-soft); position: relative; padding: 6px 0; transition: color .2s; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--olive); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+.menu a:hover, .menu a:focus-visible, .menu a[aria-current="true"] { color: var(--ink); }
+.menu a:hover::after, .menu a:focus-visible::after, .menu a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.menu-btn { display: none; font: 500 0.85rem var(--sans); letter-spacing: 0.06em; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .menu-btn { display: inline-block; }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    padding: 8px max(20px, env(safe-area-inset-left, 0px)) 24px;
+    display: none;
+  }
+  .menu.open { display: block; animation: drop .35s var(--ease); }
+  .menu ul { flex-direction: column; gap: 0; }
+  .menu li + li { border-top: 1px solid var(--line); }
+  .menu a { display: block; padding: 14px 0; font: 400 1.6rem/1.2 var(--serif); color: var(--ink); }
+  .menu a::after { display: none; }
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
 /* hero */
-.hero .wrap { padding-block: 72px 40px; display: grid; gap: 28px; }
-.eyebrow { color: var(--accent); }
-.hero h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; max-width: 16ch; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
-  border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
-  border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; font-family: var(--body);
+.hero { padding-block: clamp(56px, 11vw, 150px) clamp(56px, 8vw, 110px); }
+.hero-kicker { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 36px); }
+.display {
+  font: 300 clamp(2.9rem, 8.4vw, 7.4rem)/0.98 var(--serif);
+  letter-spacing: -0.025em; text-wrap: balance; font-optical-sizing: auto;
 }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn:hover { transform: translateY(-1px); }
-
-/* ticker */
-.ticker { border-block: 1px solid var(--line); background: var(--surface); overflow: hidden; }
-.ticker-track { display: flex; width: max-content; animation: tick 48s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.tick { display: flex; align-items: baseline; gap: 10px; padding: 14px 28px; border-right: 1px solid var(--line); white-space: nowrap; }
-.tick b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
-.tick .sym { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
-.tick .up { color: var(--up); font-family: var(--mono); font-size: 0.75rem; }
-@keyframes tick { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker { overflow-x: auto; } html { scroll-behavior: auto; } }
-
-/* glance */
-.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 40px; }
-.glance div { background: var(--surface); padding: 18px 20px; display: grid; gap: 4px; min-width: 0; }
-.glance .mono { color: var(--muted); text-transform: uppercase; }
-@media (max-width: 760px) { .glance { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 420px) { .glance { grid-template-columns: 1fr; } }
+.display em { color: var(--olive); font-weight: 300; }
+.hero .display { grid-column: 1 / span 11; }
+.hero-aside {
+  grid-column: 7 / -1; margin-top: clamp(32px, 5vw, 64px);
+  font-size: 1.15rem; color: var(--ink-soft); max-width: 46ch;
+}
+.facts { grid-column: 1 / -1; margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.facts div { padding: 18px var(--gap) 0 0; display: grid; gap: 4px; }
+.facts div + div { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.facts dt { font: 500 0.72rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); }
+.facts dd { font: 400 1.15rem/1.35 var(--serif); }
 
 /* sections */
-section.block .wrap { padding-block: 88px 0; }
-.sec-head { display: grid; gap: 10px; margin-bottom: 36px; }
-.sec-head .mono { color: var(--accent); }
-.sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; max-width: 22ch; }
+.section, .contact { padding-block: clamp(72px, 10vw, 140px); border-top: 1px solid var(--line); }
+.section-label { grid-column: 1 / span 3; }
+.section-label .label { position: sticky; top: 96px; padding-top: 12px; }
+.section-main { grid-column: 4 / -1; min-width: 0; }
+.h2 { font: 300 clamp(2.1rem, 4.6vw, 3.9rem)/1.04 var(--serif); letter-spacing: -0.02em; text-wrap: balance; max-width: 18ch; }
+.h2 em, .contact-title em { color: var(--olive); }
+.intro { margin-top: 24px; font-size: 1.2rem; color: var(--ink-soft); max-width: 52ch; }
 
-.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
-.about > * { min-width: 0; }
-.about p + p { margin-top: 16px; }
-.about .prose { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
-.about .prose strong { color: var(--ink); font-weight: 600; }
-.known { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.known li { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.known li .mono { color: var(--accent); padding-top: 3px; }
-@media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+/* about */
+.about { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.prose { display: grid; gap: 1.1em; max-width: 60ch; }
+.prose p:first-child { font: 400 1.4rem/1.5 var(--serif); color: var(--ink); }
+.prose p { color: var(--ink-soft); }
+.prose em { color: var(--ink); }
+.record .label { margin-bottom: 14px; }
+.record li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.record li:last-child { border-bottom: 1px solid var(--line); }
+.record .when { grid-row: span 2; font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.record .role { font-weight: 500; }
+.record .org { font-size: 0.92rem; color: var(--ink-soft); }
 
-.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.principle { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 10px; align-content: start; }
-.principle h3 { font-size: 1.3rem; font-weight: 700; }
-.principle p { color: var(--muted); }
-.principle .mono { color: var(--muted); }
-@media (max-width: 700px) { .principles { grid-template-columns: 1fr; } }
+/* projects */
+.project { margin-top: clamp(48px, 7vw, 88px); }
+.project-name { font: 300 clamp(2.6rem, 6vw, 4.8rem)/1 var(--serif); letter-spacing: -0.03em; margin: 14px 0 20px; }
+.project-summary { font-size: 1.15rem; color: var(--ink-soft); max-width: 48ch; }
+.shelf { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
+.ticks { margin-top: 24px; display: grid; gap: 10px; }
+.ticks li { padding-left: 22px; position: relative; color: var(--ink-soft); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 12px; height: 1px; background: var(--olive); }
+.stack { margin-top: 28px; font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+.pipeline { background: var(--paper-deep); border-radius: 4px; padding: clamp(22px, 3vw, 36px); }
+.pipeline ol { margin-top: 18px; position: relative; display: grid; gap: 0; }
+.pipeline ol::before { content: ""; position: absolute; left: 1.05rem; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
+.pipeline li { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 400 1.25rem/1.2 var(--serif); position: relative; transition: transform .35s var(--ease); }
+.pipeline li:last-child { color: var(--olive); font-style: italic; }
+.step { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); font: 500 0.7rem/1 var(--sans); color: var(--ink-soft); flex: none; z-index: 1; transition: background .3s, color .3s, border-color .3s; }
+.pipeline:hover li { transform: translateX(4px); }
+.pipeline li:hover .step { background: var(--olive); border-color: var(--olive); color: var(--paper); }
 
-/* experience */
-.roles { display: grid; border-top: 1px solid var(--line); }
-.role { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.role > * { min-width: 0; }
-.role .when { color: var(--muted); padding-top: 4px; }
-.role h3 { font-size: 1.25rem; font-weight: 700; }
-.role .org { color: var(--muted); margin-top: 2px; }
-.role ul { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--muted); }
-.role ul li::marker { color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.chip { font-family: var(--mono); font-size: 0.72rem; padding: 4px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); }
-@media (max-width: 700px) { .role { grid-template-columns: 1fr; gap: 6px; } }
+.trail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); padding-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--line); align-items: start; }
+.masthead { border-block: 3px double var(--ink); padding: 14px 0 18px; transition: border-color .3s; }
+.trail:hover .masthead { border-color: var(--olive); }
+.masthead-rule { display: flex; justify-content: space-between; font: 500 0.68rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.masthead-name { font: 400 italic clamp(2.4rem, 5.4vw, 4.4rem)/1 var(--serif); letter-spacing: -0.03em; text-align: center; padding-top: 18px; }
+.trail-body .project-summary { margin-top: 14px; }
+.stats { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 1px solid var(--line); }
+.stats div { padding-top: 16px; display: flex; flex-direction: column-reverse; gap: 4px; }
+.stats dd { font: 300 clamp(2rem, 3.6vw, 2.9rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.stats dt { font-size: 0.82rem; color: var(--ink-soft); }
 
-/* timeline */
-.timeline { display: grid; gap: 28px; }
-.year { display: grid; grid-template-columns: 90px 1fr; gap: 24px; }
-.year > h3 { font-family: var(--mono); font-weight: 500; font-size: 1rem; color: var(--accent); padding-top: 2px; }
-.year ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--line); display: grid; gap: 18px; }
-.year li { position: relative; display: grid; gap: 2px; }
-.year li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.year li .mono { color: var(--muted); }
-.year li p { color: var(--muted); }
-.tag { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-left: 8px; }
-@media (max-width: 560px) { .year { grid-template-columns: 1fr; gap: 10px; } }
-
-/* work */
-.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; grid-template-rows: auto auto 1fr auto; min-width: 0; }
-.card .mono { color: var(--accent); text-transform: uppercase; }
-.card h3 { font-size: 1.2rem; font-weight: 700; }
-.card p { color: var(--muted); font-size: 0.95rem; }
-.card .stack { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
-@media (max-width: 900px) { .work { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .work { grid-template-columns: 1fr; } }
-
-.rules { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
-.rules table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
-.rules caption { text-align: left; padding: 18px 20px 6px; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
-.rules th, .rules td { text-align: left; padding: 10px 20px; border-top: 1px solid var(--line); vertical-align: top; }
-.rules th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); width: 120px; }
-.rules td { color: var(--muted); }
-
-/* toolkit */
-.toolkit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
-.toolkit h3 { font-family: var(--mono); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
-.toolkit ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-@media (max-width: 760px) { .toolkit { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 420px) { .toolkit { grid-template-columns: 1fr; } }
+/* interests */
+.interests { margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
+.interests li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--gap); padding: clamp(22px, 3vw, 32px) 0; border-bottom: 1px solid var(--line); transition: padding-left .45s var(--ease); }
+.interests li:hover { padding-left: 12px; }
+.interests h3 { font: 400 italic clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--serif); letter-spacing: -0.01em; transition: color .3s; }
+.interests li:hover h3 { color: var(--olive); }
+.interests p { color: var(--ink-soft); max-width: 52ch; }
 
 /* writing */
-.writing { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-.writing > * { min-width: 0; }
-.news { background: var(--ink); color: var(--bg); border-radius: 14px; padding: 28px; display: grid; gap: 14px; }
-.news .mono { color: var(--accent); }
-.news h3 { font-size: 1.8rem; font-weight: 800; }
-.news p { opacity: 0.8; }
-.news .stats { display: flex; gap: 28px; flex-wrap: wrap; font-family: var(--mono); }
-.news .stats b { display: block; font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.awards { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
-.awards h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
-.awards ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; color: var(--muted); }
-.awards li::marker { color: var(--accent); }
-@media (max-width: 760px) { .writing { grid-template-columns: 1fr; } }
+.thursdays { margin-top: clamp(40px, 6vw, 64px); }
+.dots { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 10px; max-width: 620px; }
+.dots span { aspect-ratio: 1; border-radius: 50%; background: var(--olive); opacity: .85; transition: transform .3s var(--ease), opacity .3s; }
+.dots span:nth-child(5n) { opacity: 1; }
+.dots span:hover { transform: scale(1.25); opacity: 1; }
+.dots .more { background: none; border: 1px dashed var(--olive); display: grid; place-items: center; color: var(--olive); font-size: .8rem; opacity: 1; }
+.thursdays figcaption { margin-top: 18px; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* now */
+.updated { margin-top: 20px; font-size: 0.85rem; color: var(--ink-soft); }
+.updated::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--olive); margin-right: 10px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.now { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
+.now div { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.now dt { font: 500 0.72rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); }
+.now dd { font: 400 1.2rem/1.45 var(--serif); }
 
 /* contact */
-.contact .wrap { padding-block: 96px 72px; }
-.contact-box { border-top: 1px solid var(--line); padding-top: 48px; display: grid; gap: 22px; }
-.contact-box h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; max-width: 18ch; }
-.contact-box p { color: var(--muted); max-width: 56ch; font-size: 1.05rem; }
-.email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.email code { font-family: var(--mono); font-size: 1rem; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 10px; user-select: all; overflow-wrap: anywhere; }
-.links { display: flex; gap: 20px; flex-wrap: wrap; }
-.links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-.links a:hover { color: var(--ink); border-color: var(--accent); }
-footer .wrap { padding-block: 24px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
-footer a { text-decoration: none; }
+.contact { background: var(--paper-deep); }
+.contact-title { font-size: clamp(3.2rem, 10vw, 8.5rem); }
+.email { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 22px; }
+.email-addr {
+  font: 300 clamp(1.25rem, 3vw, 2rem)/1.2 var(--serif); overflow-wrap: anywhere;
+  background: linear-gradient(var(--olive), var(--olive)) 0 100% / 100% 1px no-repeat; padding-bottom: 4px;
+  transition: color .2s, background-size .45s var(--ease);
+}
+.email-addr:hover { color: var(--olive); background-size: 0 1px; background-position: 100% 100%; }
+.copy { font: 500 0.8rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .25s, color .25s; }
+.copy:hover, .copy:focus-visible { background: var(--ink); color: var(--paper); }
+.social { margin-top: 40px; display: flex; gap: 28px; flex-wrap: wrap; font-size: 1rem; }
+
+.footer { border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 0.85rem; color: var(--ink-soft); }
+
+/* motion: hero rises on load; sections reveal on scroll where supported. Static otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .updated::before { animation: none; } }
+
+/* tablet */
+@media (max-width: 1024px) {
+  .hero .display { grid-column: 1 / -1; }
+  .hero-aside { grid-column: 5 / -1; }
+  .section-label { grid-column: 1 / -1; margin-bottom: 20px; }
+  .section-label .label { position: static; padding-top: 0; }
+  .section-main { grid-column: 1 / -1; }
+}
+/* mobile */
+@media (max-width: 760px) {
+  .hero-aside { grid-column: 1 / -1; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div, .facts div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .about, .shelf, .trail, .now { grid-template-columns: 1fr; }
+  .interests li { grid-template-columns: 1fr; gap: 8px; }
+  .interests li:hover { padding-left: 0; }
+  .masthead-rule span:nth-child(2) { display: none; }
+}
+@media (max-width: 420px) {
+  .record li { grid-template-columns: 1fr; }
+  .record .when { grid-row: auto; padding-top: 0; }
+}
 </style>
+</head>
+<body>
 
-<div class="progress" id="progress"></div>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">KP<span>.</span></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#timeline">Timeline</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#toolkit">Toolkit</a></li>
-      <li><a href="#writing">Writing</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <span class="mono eyebrow">KAUSTUBH PHALTANKAR · AI ENGINEER · QUANT RESEARCHER</span>
-    <h1>I build AI that ships and strategies that <em>survive the backtest.</em></h1>
-    <p class="lede">Mechanical engineer with a finance minor at BITS Pilani, Goa. I'm an AI Engineer Intern at Showpad, building a real-time voice agent on serverless AWS. Before that I co-founded a markets startup, ran the money for India's largest college tech fest, and ranked Top 20 regionally in WorldQuant's alpha competition.</p>
-    <div class="ctas">
-      <a class="btn" href="#contact">Get in touch →</a>
-      <a class="btn ghost" href="#work">See selected work</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="wordmark" href="#top">Kaustubh<em>.</em></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Sections">
+      <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#interests">Interests</a></li><li><a href="#writing">Writing</a></li><li><a href="#now">Now</a></li><li><a href="#contact">Contact</a></li></ul>
+    </nav>
   </div>
 </header>
+<main id="main">
 
-<div class="ticker" aria-label="Key numbers">
-  <div class="ticker-track">
-    <div class="tick"><span class="sym">WQ ALPHA</span><b>TOP 20</b><span class="up">▲ regional</span></div>
-    <div class="tick"><span class="sym">FEST BUDGET</span><b>₹2 Cr+</b><span class="up">managed</span></div>
-    <div class="tick"><span class="sym">LIVE FUND</span><b>₹80 L</b><span class="up">ops &amp; risk</span></div>
-    <div class="tick"><span class="sym">TEAM LED</span><b>150</b><span class="up">members</span></div>
-    <div class="tick"><span class="sym">SPONSORS</span><b>30+</b><span class="up">coordinated</span></div>
-    <div class="tick"><span class="sym">PARTICIPANTS</span><b>6,000+</b><span class="up">Quark'26</span></div>
-    <div class="tick"><span class="sym">PAID USERS</span><b>100+</b><span class="up">trading course</span></div>
-    <div class="tick"><span class="sym">NEWSLETTER</span><b>1,000+</b><span class="up">monthly readers</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">WQ ALPHA</span><b>TOP 20</b><span class="up">▲ regional</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">FEST BUDGET</span><b>₹2 Cr+</b><span class="up">managed</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">LIVE FUND</span><b>₹80 L</b><span class="up">ops &amp; risk</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">TEAM LED</span><b>150</b><span class="up">members</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">SPONSORS</span><b>30+</b><span class="up">coordinated</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">PARTICIPANTS</span><b>6,000+</b><span class="up">Quark'26</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">PAID USERS</span><b>100+</b><span class="up">trading course</span></div>
-    <div class="tick" aria-hidden="true"><span class="sym">NEWSLETTER</span><b>1,000+</b><span class="up">monthly readers</span></div>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <p class="label hero-kicker rise">Kaustubh Phaltankar</p>
+    <h1 class="display rise" style="--d:80ms">A curious builder, working where <em>AI</em> meets <em>markets</em>.</h1>
+    <p class="hero-aside rise" style="--d:220ms">I study Mechanical Engineering with a minor in Finance at BITS Pilani, Goa. I build AI systems, research trading signals, and write about money every Thursday.</p>
+    <dl class="facts rise" style="--d:320ms">
+      <div><dt>Now</dt><dd>AI Engineer Intern, Showpad</dd></div><div><dt>Studying</dt><dd>BITS Pilani, Goa · 2027</dd></div><div><dt>Writing</dt><dd>The Money Trail, weekly</dd></div>
+    </dl>
   </div>
+</section>
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">About</p></div>
+    <div class="section-main">
+      <h2 id="about-title" class="h2 reveal">Engineering by training. <em>AI and markets</em> by practice.</h2>
+      
+      
+<div class="about reveal">
+  <div class="prose"><p>I’m studying for a B.E. in Mechanical Engineering with a minor in Finance at BITS Pilani’s Goa campus, and expect to graduate in 2027.</p><p>Since July 2026 I’ve been an AI Engineer Intern at <em>Showpad</em> in Pune. I built the backend for a WhatsApp voice debrief: a seller talks through a meeting, and the system turns it into a structured summary that is saved only after they confirm it.</p><p>Before that I co-founded <em>Exceedd</em>, a financial-markets startup, ran the ₹2 Cr+ budget for Quark, BITS Pilani’s tech fest, and began researching alpha signals with <em>WorldQuant</em>.</p></div>
+  <aside class="record" aria-label="Roles">
+    <p class="label">Record</p>
+    <ol><li><span class="when">2026 — now</span><span class="role">AI Engineer Intern</span><span class="org">Showpad, Pune</span></li><li><span class="when">2026 — now</span><span class="role">Volunteer Developer</span><span class="org">Exit International</span></li><li><span class="when">2025 — 2026</span><span class="role">Finance Head</span><span class="org">Quark’26, BITS Pilani</span></li><li><span class="when">2025</span><span class="role">Data &amp; Outreach Volunteer</span><span class="org">Kotak Education Foundation</span></li><li><span class="when">2024 — now</span><span class="role">Research Consultant</span><span class="org">WorldQuant</span></li><li><span class="when">2023 — 2024</span><span class="role">Co-founder</span><span class="org">Exceedd</span></li></ol>
+  </aside>
 </div>
-
-<div class="wrap">
-  <div class="glance">
-    <div><span class="mono">Now</span><span>AI Engineer Intern, Showpad</span></div>
-    <div><span class="mono">Studying</span><span>B.E. Mech + Finance minor, 2027</span></div>
-    <div><span class="mono">Open to</span><span>AI engineering &amp; quant roles</span></div>
-    <div><span class="mono">Based in</span><span>Pune &amp; Goa, India</span></div>
+    </div>
   </div>
-</div>
+</section>
 
-<section class="block" id="about">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">01 / ABOUT</span><h2>An engineer who learned markets by trading them.</h2></div>
-    <div class="about">
-      <div class="prose">
-        <p>I study <strong>Mechanical Engineering with a minor in Finance</strong> at BITS Pilani, Goa. Most of what I know about software I learned by building things that had to work: a fund's reporting workflows, a trading bot, and now a production voice agent.</p>
-        <p>At <strong>Showpad</strong> I took a WhatsApp voice-debrief feature from proof of concept to the production codebase. On the side I do <strong>quant research</strong>: engineering features, testing signals for predictive power, and checking whether they still work after trading costs.</p>
-        <p>I also volunteer as a developer for <strong>Exit International</strong>, building a conversational interview agent where consent and privacy shape the design.</p>
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">Selected projects</p></div>
+    <div class="section-main">
+      <h2 id="projects-title" class="h2 reveal">Two things I’ve <em>made</em>.</h2>
+      
+      
+<article class="project shelf reveal">
+  <div class="project-text">
+    <p class="label">Personal product · Founder &amp; product manager</p>
+    <h3 class="project-name">Shelf</h3>
+    <p class="project-summary">An AI-powered knowledge base for the things you save. Share a reel, post or video and Shelf returns a transcript, summary, entities, topics and insights, then makes all of it searchable and askable.</p>
+    <ul class="ticks"><li>Keyword and semantic search, merged with reciprocal rank fusion</li><li>One structured model call per item for summary, entities and topics</li><li>Captures only the link you share. No scraping.</li></ul>
+    <p class="stack">Next.js · SQLite · Gemini · yt-dlp</p>
+  </div>
+  <figure class="pipeline" aria-label="How an item moves through Shelf">
+    <figcaption class="label">Each saved item</figcaption>
+    <ol><li><span class="step">01</span>Extracting</li><li><span class="step">02</span>Transcribing</li><li><span class="step">03</span>Analysing</li><li><span class="step">04</span>Embedding</li><li><span class="step">05</span>Done</li></ol>
+  </figure>
+</article>
+<article class="project trail reveal">
+  <div class="masthead">
+    <p class="masthead-rule"><span>Weekly</span><span>Finance</span><span>Thursdays</span></p>
+    <h3 class="masthead-name">The Money Trail</h3>
+  </div>
+  <div class="trail-body">
+    <p class="label">Newsletter · Author</p>
+    <p class="project-summary">A weekly deep dive into one finance topic, published every Thursday.</p>
+    <dl class="stats"><div><dt>articles</dt><dd>30+</dd></div><div><dt>monthly readers</dt><dd>1,000+</dd></div></dl>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section id="interests" class="section" aria-labelledby="interests-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">Interests &amp; curiosities</p></div>
+    <div class="section-main">
+      <h2 id="interests-title" class="h2 reveal">What keeps me <em>curious</em>.</h2>
+      
+      
+<ul class="interests"><li class="reveal"><h3>Why prices move</h3><p>I’ve traded markets, run operations for a live ₹80L fund, and ranked Top 20 regionally in WorldQuant’s alpha competition.</p></li><li class="reveal"><h3>Machines that listen</h3><p>Real-time voice pipelines at Showpad, and an interview agent at Exit International designed around consent and human review.</p></li><li class="reveal"><h3>Finding things again</h3><p>Shelf turns saved reels and videos into a library you can search and question.</p></li><li class="reveal"><h3>Numbers that hold up</h3><p>A state silver medal at the International Mathematics Olympiad, and backtests that include trading costs.</p></li><li class="reveal"><h3>Running things</h3><p>A 150-person team, 30+ sponsors and 6,000+ participants as Finance Head of Quark’26.</p></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="writing" class="section" aria-labelledby="writing-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">Writing</p></div>
+    <div class="section-main">
+      <h2 id="writing-title" class="h2 reveal">I write about money, <em>every Thursday</em>.</h2>
+      <p class="intro reveal">The Money Trail is where I work through one finance topic each week, in plain language.</p>
+      
+<figure class="thursdays reveal">
+  <div class="dots" role="img" aria-label="30 issues"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="more" aria-hidden="true">+</span></div>
+  <figcaption>Each mark is one Thursday issue. 30 and counting.</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section id="now" class="section" aria-labelledby="now-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">Currently</p></div>
+    <div class="section-main">
+      <h2 id="now-title" class="h2 reveal">What I’m doing <em>now</em>.</h2>
+      
+      
+<p class="updated reveal">Updated December 2026</p>
+<dl class="now reveal"><div><dt>Work</dt><dd>Wrapping up my AI engineering internship at Showpad (July to December 2026).</dd></div><div><dt>Volunteering</dt><dd>Building a conversational interview agent with Exit International.</dd></div><div><dt>Research</dt><dd>Developing alpha signals as a WorldQuant Research Consultant.</dd></div><div><dt>Study</dt><dd>B.E. at BITS Pilani, Goa, expected 2027.</dd></div><div><dt>Writing</dt><dd>The Money Trail, every Thursday.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="section-label"><p class="label">Contact</p></div>
+    <div class="section-main">
+      <h2 id="contact-title" class="display contact-title reveal">Say <em>hello</em>.</h2>
+      <p class="intro reveal">Reach me by email, or find me on LinkedIn and GitHub.</p>
+      <div class="email reveal">
+        <a class="email-addr" id="email" href="mailto:f20231085@goa.bits-pilani.ac.in">f20231085@goa.bits-pilani.ac.in</a>
+        <button class="copy" id="copy" type="button">Copy</button>
+        <span class="sr" id="copy-status" role="status"></span>
       </div>
-      <ol class="known">
-        <li><span class="mono">01</span><span>Taking AI prototypes to production on serverless AWS</span></li>
-        <li><span class="mono">02</span><span>Alpha research and backtesting with costs included</span></li>
-        <li><span class="mono">03</span><span>Running money and operations at real scale</span></li>
-        <li><span class="mono">04</span><span>Explaining finance plainly, every Thursday</span></li>
-      </ol>
+      <ul class="social reveal"><li><a class="link" href="https://www.linkedin.com/in/kaustubh-phaltankar-3123ab146/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a></li><li><a class="link" href="https://github.com/Exceedd" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a></li></ul>
     </div>
   </div>
 </section>
+</main>
 
-<section class="block" id="principles">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">02 / HOW I THINK</span><h2>Four rules I keep coming back to.</h2></div>
-    <div class="principles">
-      <div class="principle"><span class="mono">BACKTEST BEFORE BELIEF</span><h3>A signal is a guess until it survives costs.</h3><p>I test predictive power with IC across regimes and then subtract turnover and fees. Most ideas die there, which is the point.</p></div>
-      <div class="principle"><span class="mono">ROOT CAUSE, THEN A TEST</span><h3>Every bug gets a fix and a regression test.</h3><p>On a latency-sensitive call path I went layer by layer, from runtime boot to TURN/ICE transport, and left a test behind for each failure.</p></div>
-      <div class="principle"><span class="mono">SMALLEST THING THAT WORKS</span><h3>One app, one database file, one API key.</h3><p>My prototypes start as small as possible so the hard part, whether anyone needs it, gets answered first.</p></div>
-      <div class="principle"><span class="mono">CONSENT IS A FEATURE</span><h3>People confirm before anything is saved.</h3><p>The voice debrief writes to notes only after the seller confirms. The interview agent is built around consent, privacy and human review.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="experience">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">03 / EXPERIENCE</span><h2>Where I've done the work.</h2></div>
-    <div class="roles">
-      <article class="role">
-        <span class="mono when">JUL 2026 – DEC 2026</span>
-        <div>
-          <h3>AI Engineer Intern</h3>
-          <div class="org">Showpad · Pune</div>
-          <ul>
-            <li>Built the WhatsApp voice-debrief backend for Showpad's Field Seller Agent: a real-time voice pipeline (Amazon Nova Sonic, WebRTC, Bedrock AgentCore) on serverless AWS, taken from proof of concept to a production feature.</li>
-            <li>Designed an event-driven, multi-tenant state model (5 DynamoDB/ElectroDB entities with TTL) that ties Meta call IDs, voice sessions, organisations and users together across HMAC-verified webhooks.</li>
-            <li>Debugged the distributed call path layer by layer (runtime boot, WebAssembly packaging, TURN/ICE, API identifier mismatches), shipping a fix and regression test for each failure.</li>
-            <li>Built a structured extraction step that turns spoken debriefs into BANT-style summaries, saved to Showpad notes only after the seller confirms.</li>
-          </ul>
-          <div class="chips"><span class="chip">Nova Sonic</span><span class="chip">Bedrock AgentCore</span><span class="chip">WebRTC</span><span class="chip">Lambda</span><span class="chip">DynamoDB</span><span class="chip">CDK</span><span class="chip">TypeScript</span></div>
-        </div>
-      </article>
-      <article class="role">
-        <span class="mono when">NOV 2026 – PRESENT</span>
-        <div>
-          <h3>Volunteer Developer</h3>
-          <div class="org">Exit International</div>
-          <ul>
-            <li>Developing a conversational AI interview agent with an avatar interface that runs structured, roughly 20-minute interviews with follow-up questions across four themes.</li>
-            <li>Producing a written transcript of every exchange and designing consent, data-privacy and crisis-escalation safeguards, with humans reviewing outputs.</li>
-          </ul>
-          <div class="chips"><span class="chip">Conversational AI</span><span class="chip">Speech</span><span class="chip">Privacy by design</span></div>
-        </div>
-      </article>
-      <article class="role">
-        <span class="mono when">MAY 2025 – MAY 2026</span>
-        <div>
-          <h3>Finance Head</h3>
-          <div class="org">Quark'26, BITS Pilani Tech Fest</div>
-          <ul>
-            <li>Managed a ₹2 Cr+ budget end to end across procurement, vendor payments and real-time cash flow for India's largest college tech fest.</li>
-            <li>Built Excel dashboards for live tracking, cut redundant spend and opened new revenue streams to improve the event's net surplus.</li>
-            <li>Led a 150-member team and coordinated with administration, 30+ sponsors and 6,000+ participants.</li>
-          </ul>
-          <div class="chips"><span class="chip">Budgeting</span><span class="chip">Excel</span><span class="chip">Cost optimisation</span><span class="chip">Leadership</span></div>
-        </div>
-      </article>
-      <article class="role">
-        <span class="mono when">2024 – PRESENT</span>
-        <div>
-          <h3>Research Consultant</h3>
-          <div class="org">WorldQuant</div>
-          <ul>
-            <li>Ranked Top 20 regionally in the WorldQuant Alpha Competition against thousands of quantitative researchers.</li>
-            <li>Develop factor-based alpha signals with statistical modelling and backtest them across large datasets for robustness.</li>
-          </ul>
-          <div class="chips"><span class="chip">Alpha research</span><span class="chip">Factor models</span><span class="chip">Backtesting</span></div>
-        </div>
-      </article>
-      <article class="role">
-        <span class="mono when">AUG 2023 – APR 2024</span>
-        <div>
-          <h3>Co-founder</h3>
-          <div class="org">Exceedd, financial markets startup</div>
-          <ul>
-            <li>Ran operational workflows for a live ₹80L fund, including risk tracking, client reporting and product lifecycle decisions.</li>
-            <li>Ran a high-ticket trading course and built a community of 100+ paid users.</li>
-          </ul>
-          <div class="chips"><span class="chip">Risk</span><span class="chip">Portfolio ops</span><span class="chip">Community</span></div>
-        </div>
-      </article>
-      <article class="role">
-        <span class="mono when">MAY – JUL 2025</span>
-        <div>
-          <h3>Data &amp; Outreach Volunteer</h3>
-          <div class="org">Kotak Education Foundation</div>
-          <ul>
-            <li>Redesigned the scholarship selection framework after an as-is/to-be analysis found targeting and process gaps, improving applicant conversion.</li>
-          </ul>
-          <div class="chips"><span class="chip">Process design</span><span class="chip">Data analysis</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="timeline">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">04 / TIMELINE</span><h2>How it happened, in order.</h2></div>
-    <div class="timeline">
-      <div class="year"><h3>2023</h3><ol>
-        <li><span class="mono">AUG</span><strong>Started at BITS Pilani, Goa <span class="tag">Education</span></strong><p>Mechanical Engineering, later adding a Finance minor.</p></li>
-        <li><span class="mono">AUG</span><strong>Co-founded Exceedd <span class="tag">Work</span></strong><p>A financial markets startup running a live ₹80L fund and a paid trading course.</p></li>
-      </ol></div>
-      <div class="year"><h3>2024</h3><ol>
-        <li><span class="mono">APR</span><strong>Wrapped up Exceedd <span class="tag">Milestone</span></strong><p>100+ paid users in the community.</p></li>
-        <li><span class="mono">2024</span><strong>Joined WorldQuant as a Research Consultant <span class="tag">Work</span></strong><p>Later ranked Top 20 regionally in the Alpha Competition.</p></li>
-      </ol></div>
-      <div class="year"><h3>2025</h3><ol>
-        <li><span class="mono">MAY</span><strong>Became Finance Head of Quark'26 <span class="tag">Work</span></strong><p>₹2 Cr+ budget, 150-member team.</p></li>
-        <li><span class="mono">MAY</span><strong>Volunteered at Kotak Education Foundation <span class="tag">Work</span></strong><p>Redesigned scholarship selection.</p></li>
-      </ol></div>
-      <div class="year"><h3>2026</h3><ol>
-        <li><span class="mono">JUL</span><strong>AI Engineer Intern at Showpad <span class="tag">Work</span></strong><p>Real-time voice agent from POC to production.</p></li>
-        <li><span class="mono">NOV</span><strong>Volunteer Developer at Exit International <span class="tag">Work</span></strong><p>Conversational interview agent with privacy safeguards.</p></li>
-        <li><span class="mono">2026</span><strong>Built Shelf and a Groww swing-trading bot <span class="tag">Project</span></strong><p>An AI knowledge base and an NSE breakout strategy with a backtester.</p></li>
-      </ol></div>
-      <div class="year"><h3>2027</h3><ol>
-        <li><span class="mono">EXPECTED</span><strong>Graduate from BITS Pilani <span class="tag">Education</span></strong><p>B.E. Mechanical Engineering, Minor in Finance.</p></li>
-      </ol></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="work">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">05 / SELECTED WORK</span><h2>Things I've built and tested.</h2></div>
-    <div class="work">
-      <article class="card"><span class="mono">Personal product</span><h3>Shelf</h3><p>Share a reel or video and get back a transcript, summary, entities, topics and insights, all searchable and askable. Keyword and semantic search are fused with reciprocal rank fusion.</p><div class="stack">Next.js · SQLite · Gemini · yt-dlp · embeddings</div></article>
-      <article class="card"><span class="mono">Trading system</span><h3>Volume Breakout Swing Bot</h3><p>A long-only NSE swing strategy with a backtester and live runner on the official Groww API. Entries need a 20-day breakout on 1.5× volume, with trend and market-regime filters.</p><div class="stack">Python · growwapi · pandas · ATR sizing</div></article>
-      <article class="card"><span class="mono">Volunteer</span><h3>Interview Room</h3><p>A practice interview with four topics, answer-dependent follow-ups and voice input. Participants can review, correct and download their transcript. Nothing leaves their device.</p><div class="stack">JavaScript · Web Speech · Cloudflare Pages</div></article>
-      <article class="card"><span class="mono">Quant research</span><h3>Statistical Alpha Signal Discovery</h3><p>Momentum, mean-reversion, volatility and volume features tested with Pearson/Spearman correlation and IC across regimes, then re-checked after transaction costs and turnover.</p><div class="stack">Python · pandas · IC analysis</div></article>
-      <article class="card"><span class="mono">Quant research</span><h3>Market-Neutral Portfolio</h3><p>Long-short equity portfolios with beta- and sector-neutral constraints and mean-variance optimisation, compared with equal weighting on Sharpe, drawdown, volatility and turnover.</p><div class="stack">Python · NumPy · optimisation</div></article>
-      <article class="card"><span class="mono">Machine learning</span><h3>Stock Return Prediction</h3><p>XGBoost, random forest and regression models on engineered features, validated walk-forward and benchmarked against simple baselines, with feature-importance and stability checks.</p><div class="stack">Python · XGBoost · scikit-learn</div></article>
-    </div>
-    <div class="rules">
-      <table>
-        <caption>The breakout bot's rules, on one screen</caption>
-        <tr><th>Entry</th><td>Close above the 20-day high · volume ≥ 1.5× 20-day average · close above 50-day EMA · ATR/close ≤ 6% · NIFTY above its 50-day EMA</td></tr>
-        <tr><th>Exit</th><td>Stop at entry − 2×ATR · chandelier trail at 2.5×ATR · target +3R · 10-day time stop</td></tr>
-        <tr><th>Sizing</th><td>Risk 1% of equity per trade · max 20% per name · max 5 open positions</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="toolkit">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">06 / TOOLKIT</span><h2>What I reach for.</h2></div>
-    <div class="toolkit">
-      <div><h3>Languages</h3><ul><li>Python</li><li>TypeScript</li><li>SQL</li><li>C / C++</li></ul></div>
-      <div><h3>Cloud &amp; backend</h3><ul><li>AWS Lambda, API Gateway</li><li>DynamoDB / ElectroDB</li><li>AWS CDK</li><li>Bedrock AgentCore, Nova Sonic</li></ul></div>
-      <div><h3>Quant</h3><ul><li>Alpha research &amp; feature engineering</li><li>Portfolio optimisation</li><li>Time-series analysis</li><li>Backtesting</li></ul></div>
-      <div><h3>ML</h3><ul><li>XGBoost</li><li>Random forest</li><li>Walk-forward validation</li></ul></div>
-      <div><h3>Analytics</h3><ul><li>Excel (advanced)</li><li>Power BI</li><li>Dashboards &amp; cost analysis</li></ul></div>
-      <div><h3>AI tools</h3><ul><li>Claude, ChatGPT, Gemini</li><li>Cursor</li><li>Perplexity, Gamma</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="writing">
-  <div class="wrap">
-    <div class="sec-head"><span class="mono">07 / WRITING &amp; RECOGNITION</span><h2>I write about money every week.</h2></div>
-    <div class="writing">
-      <div class="news">
-        <span class="mono">NEWSLETTER · EVERY THURSDAY</span>
-        <h3>The Money Trail</h3>
-        <p>A weekly deep dive on one finance topic, written for readers who want the mechanism, not the hype.</p>
-        <div class="stats"><div><b>30+</b>articles</div><div><b>1,000+</b>monthly readers</div></div>
-      </div>
-      <div class="awards">
-        <h3>Achievements</h3>
-        <ul>
-          <li>Top 20 regional, WorldQuant Alpha Competition</li>
-          <li>State silver medal, International Mathematics Olympiad</li>
-          <li>MCN scholarship</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-box">
-      <span class="mono" style="color:var(--accent)">08 / CONTACT</span>
-      <h2>Building something in AI or markets? Let's talk.</h2>
-      <p>I'm happy to talk about AI engineering roles, quant research, or anything where the numbers have to hold up.</p>
-      <div class="email">
-        <code id="email">f20231085@goa.bits-pilani.ac.in</code>
-        <button class="btn" id="copy" type="button">Copy email</button>
-      </div>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/kaustubh-phaltankar-3123ab146/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/Exceedd" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Kaustubh Phaltankar · AI engineer &amp; quant researcher</span>
-    <a href="#top">Back to top ↑</a>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Kaustubh Phaltankar</p>
+    <a class="link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-
-<script>
+<script>(() => {
   const bar = document.getElementById('progress');
+  const top = document.querySelector('.topbar');
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    top.classList.toggle('scrolled', scrollY > 8);
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const btn = document.getElementById('copy');
+  // Mobile menu
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  const setOpen = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+    menu.classList.toggle('open', open);
+  };
   btn.addEventListener('click', () => {
-    const text = document.getElementById('email').textContent;
-    navigator.clipboard.writeText(text).then(
-      () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy email', 1800); },
-      () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press ⌘C'; }
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    if (open) menu.querySelector('a').focus();
+  });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+
+  // Highlight the section in view
+  const links = new Map([...menu.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(en.target.id)?.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+  // Copy email
+  const copy = document.getElementById('copy');
+  const status = document.getElementById('copy-status');
+  const email = document.getElementById('email');
+  copy.addEventListener('click', () => {
+    navigator.clipboard.writeText(email.textContent).then(
+      () => { copy.textContent = 'Copied'; status.textContent = 'Email copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1800); },
+      () => { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s.removeAllRanges(); s.addRange(r); status.textContent = 'Email selected'; }
     );
   });
+})();
 </script>
+</body>
+</html>

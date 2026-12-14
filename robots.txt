@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exceedd.github.io/sitemap.xml
